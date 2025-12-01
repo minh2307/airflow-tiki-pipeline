@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment
+.env
+*.env
+env/
+venv/
+.venv/
+
+# Secrets
+secret_key.txt
+service_account.json
+*.pem
+*.key
+*.p12
+keys/gcp-key.json
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

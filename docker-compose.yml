@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  airflow:
+    build: .
+    container_name: tiki-airflow
+    environment:
+      - _AIRFLOW_WWW_USER_USERNAME=admin
+      - _AIRFLOW_WWW_USER_PASSWORD=123456
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+      - GOOGLE_APPLICATION_CREDENTIALS=/keys/gcp-key.json
+      - GCP_PROJECT=project-crawl-tiki
+      - GCP_DATASET=tiki_raw
+      - GCP_TABLE=products
+      - TIKI_TOKEN=YOUR_REAL_TIKI_TOKEN
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      - ./keys/gcp-key.json:/keys/gcp-key.json
+    ports:
+      - "8080:8080"
+    command: ["airflow", "standalone"]
